@@ -59,14 +59,22 @@ Cursor：把 `skills/<skill-name>/SKILL.md` 内容贴到 **Settings → Rules fo
 
 ### 安装到 DSH
 
-把 `skills/<skill-name>` 整个目录复制到 DSH 的技能目录：
+仓库自带同步脚本（克隆后运行一次，之后改库即改本机）：
+
+```powershell
+git clone https://github.com/nircikt/dsh-design-skills.git
+cd dsh-design-skills
+.\sync-to-dsh.ps1
+```
+
+脚本会 `git pull` 拉取最新代码，把每个技能放进 magpie library（真身），并在 DSH 技能目录建 junction 指向它。之后更新仓库内容，再跑一次 `.\sync-to-dsh.ps1` 即可同步。新开会话即可通过 `/技能名` 触发。
+
+也可以手动安装（不推荐，普通目录会被 magpie 重启逻辑干扰）：
 
 ```powershell
 Copy-Item -Recurse skills/landing-page-design <DSH_HOME>\skills\
 Copy-Item -Recurse skills/figma-designer <DSH_HOME>\skills\
 ```
-
-新开会话即可通过 `/技能名` 触发。
 
 ## 自定义
 
