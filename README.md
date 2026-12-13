@@ -62,8 +62,8 @@ Cursor：把 `skills/<skill-name>/SKILL.md` 内容贴到 **Settings → Rules fo
 仓库自带同步脚本（克隆后运行一次，之后改库即改本机）：
 
 ```powershell
-git clone https://github.com/nircikt/dsh-design-skills.git
-cd dsh-design-skills
+git clone https://github.com/nircikt/magpie-design-skills.git
+cd magpie-design-skills
 .\sync-to-dsh.ps1
 ```
 
